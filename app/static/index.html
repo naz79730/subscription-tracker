@@ -1,1 +1,53 @@
-<!DOCTYPE html><title>Subscription Tracker</title><h1>Subscription Tracker</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Subscription Tracker</h1>
+  <p id="message" role="alert"></p>
+
+  <section class="totals">
+    <div><strong id="monthly-total">-</strong><span>per month</span></div>
+    <div><strong id="yearly-total">-</strong><span>per year</span></div>
+    <div><strong id="active-count">-</strong><span>active subscriptions</span></div>
+  </section>
+
+  <section>
+    <h2 id="form-title">Add subscription</h2>
+    <form id="subscription-form">
+      <input name="name" placeholder="Name (e.g. Spotify)" maxlength="100" required>
+      <input name="price" type="number" step="0.01" min="0.01" placeholder="Price (PLN)" required>
+      <select name="billing_cycle">
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <label>Next payment <input name="next_payment" type="date" required></label>
+      <select name="category_id"></select>
+      <label><input name="active" type="checkbox" checked> Active</label>
+      <button type="submit">Save</button>
+      <button type="button" id="cancel">Cancel</button>
+    </form>
+    <form id="category-form">
+      <input name="name" placeholder="New category" maxlength="50" required>
+      <button type="submit">Add category</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>My subscriptions</h2>
+    <label>Category <select id="filter"></select></label>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Price</th><th>Billing</th><th>Next payment</th><th>Category</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
