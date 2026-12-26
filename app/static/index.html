@@ -48,6 +48,41 @@
     </table>
   </section>
 
+  <section>
+    <h2>Upcoming payments</h2>
+    <label>Show next
+      <select id="upcoming-days">
+        <option value="7">7 days</option>
+        <option value="30" selected>30 days</option>
+        <option value="90">90 days</option>
+        <option value="365">365 days</option>
+      </select>
+    </label>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="upcoming-rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Monthly cost by category</h2>
+    <div id="category-chart"></div>
+  </section>
+
+  <section>
+    <h2>Payment history</h2>
+    <label>Subscription <select id="history-filter"></select></label>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Subscription</th><th>Amount</th></tr>
+      </thead>
+      <tbody id="history-rows"></tbody>
+    </table>
+  </section>
+
   <script src="app.js"></script>
+  <script src="payments.js"></script>
 </body>
 </html>
