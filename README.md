@@ -5,7 +5,42 @@ subscriptions and shows how much they cost per month and per year.
 
 **Team:** Sudenaz Cetinkaya (79730), Salih Efe Ozturk (79732)
 
+**Live application:** https://subscription-tracker-4fx0.onrender.com
+(free hosting: the first request after a quiet period can take about a minute). API documentation:
+https://subscription-tracker-4fx0.onrender.com/docs
+
+**Repository:** https://github.com/naz79730/subscription-tracker
+
+## Features
+
+- Create, edit, delete and filter subscriptions (monthly or yearly), grouped in categories
+- Total cost per month and per year, and monthly cost by category
+- Upcoming and overdue payments, "Mark as paid" and payment history
+
 **Technology:** Python 3.11, FastAPI, PostgreSQL, HTML, CSS and JavaScript.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Web page<br/>HTML, CSS, JavaScript] -->|REST, JSON| A[FastAPI application<br/>Docker on Render]
+  A -->|SQL| D[(PostgreSQL<br/>Supabase)]
+```
+
+```mermaid
+erDiagram
+  CATEGORIES ||--o{ SUBSCRIPTIONS : groups
+  SUBSCRIPTIONS ||--o{ PAYMENTS : has
+  CATEGORIES { int id  text name }
+  SUBSCRIPTIONS { int id  text name  numeric price  text billing_cycle  date next_payment  int category_id  bool active }
+  PAYMENTS { int id  int subscription_id  numeric amount  date paid_on }
+```
+
+The browser only talks to the REST API. The tables are created from `sql/*.sql` when the application starts.
+
+## Screenshot
+
+![Subscription Tracker](docs/application.png)
 
 ## Run locally
 
@@ -18,6 +53,12 @@ python3.11 -m venv .venv
 
 `run_local.py` starts its own local PostgreSQL. To use another database, set `DATABASE_URL`
 and run `uvicorn app.main:app`.
+
+## Deployment
+
+The application runs as a Docker web service (see `Dockerfile`) with two environment variables:
+`DATABASE_URL` (PostgreSQL connection string, kept only in the hosting settings) and the optional
+`DB_SCHEMA` (schema for the tables when the database is shared).
 
 ## REST API
 
@@ -45,5 +86,5 @@ curl -X POST http://localhost:8000/api/subscriptions/1/pay
 
 ## Team contributions
 
-- Sudenaz (79730): project setup, database schema, categories and subscriptions API, cost summary, web interface, tests.
+- Sudenaz (79730): project setup, database schema, categories and subscriptions API, cost summary, web interface, tests, deployment and documentation.
 - Salih (79732): payments table, paying a subscription, payment history, upcoming and overdue payments, spending by category, payments part of the web interface (upcoming list, history, CSS bar chart), payment tests.
