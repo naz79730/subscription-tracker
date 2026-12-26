@@ -9,3 +9,10 @@ table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
 tr.inactive { color: #999; }
 #message { color: #b3261e; }
+tr.overdue { color: #b3261e; font-weight: bold; }
+.empty { color: #777; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.bar-label { width: 140px; }
+.bar-track { flex: 1; background: #eef2ff; border-radius: 6px; }
+.bar { background: #4f63d2; height: 22px; border-radius: 6px; min-width: 2px; }
+.bar-value { width: 100px; text-align: right; }
