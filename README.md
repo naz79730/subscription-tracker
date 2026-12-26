@@ -28,14 +28,22 @@ and run `uvicorn app.main:app`.
 | GET, POST | `/api/categories` | list and create |
 | DELETE | `/api/categories/{id}` | delete |
 | GET | `/api/summary` | monthly and yearly cost of active subscriptions |
+| POST | `/api/subscriptions/{id}/pay` | record a payment at the current price and move `next_payment` one month or one year forward (404 if missing, 409 if inactive) |
+| GET | `/api/payments` | payment history, newest first (`?subscription_id=`) |
+| GET | `/api/upcoming` | active subscriptions due within `?days=` (1-365, default 30), with an `overdue` flag |
+| GET | `/api/spending-by-category` | monthly cost of active subscriptions per category |
 
 Example:
 
 ```bash
 curl -X POST http://localhost:8000/api/subscriptions -H "Content-Type: application/json" \
   -d '{"name":"Spotify","price":23.99,"billing_cycle":"monthly","next_payment":"2027-01-10"}'
+
+curl -X POST http://localhost:8000/api/subscriptions/1/pay
+# {"id":1,"subscription_id":1,"amount":23.99,"paid_on":"2026-12-26","subscription":"Spotify","next_payment":"2027-02-10"}
 ```
 
 ## Team contributions
 
 - Sudenaz (79730): project setup, database schema, categories and subscriptions API, cost summary, web interface, tests.
+- Salih (79732): payments table, paying a subscription, payment history, upcoming and overdue payments, spending by category, payments part of the web interface (upcoming list, history, CSS bar chart), payment tests.
